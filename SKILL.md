@@ -1,3 +1,9 @@
+---
+name: mcp-guide
+description: >
+  This skill uses two MCP tools from the `session_info` server to access today's Cowork sessions. **Purpose**: Returns a list of all Claude Cowork sessions. Use this skill when working with mcp guide tasks or workflows.
+---
+
 # MCP Guide: session_info Tools
 
 This skill uses two MCP tools from the `session_info` server to access today's Cowork sessions.
@@ -93,7 +99,7 @@ This skill uses two Asana MCP tools to pull today's task activity.
 **Purpose**: Find tasks modified or created today across the user's Asana workspace.
 
 **Getting the workspace GID first:**
-Call `mcp__555be8f8-37df-4a20-8299-f9d35d9f3e69__asana_list_workspaces` with no arguments to get the workspace GID. Use the first workspace returned (Patrick has one workspace: {{COMPANY_NAME}}).
+Call `mcp__555be8f8-37df-4a20-8299-f9d35d9f3e69__asana_list_workspaces` with no arguments to get the workspace GID. Use the first workspace returned (Patrick has one workspace: Enterprise Platform).
 
 **Call pattern for today's modified tasks:**
 ```
@@ -155,7 +161,7 @@ asana_get_stories_for_task(task_gid: "<task_gid>")
 ```
 1. list_sessions() → 3 sessions today
 2. read_transcript(session_C, B, A) → extract Claude work
-3. list_workspaces() → {{COMPANY_NAME}} workspace GID
+3. list_workspaces() → Enterprise Platform workspace GID
 4. search_tasks(workspace, modified_since=today) → 8 tasks
 5. get_stories_for_task(task_1) → 2 comments today
 6. get_stories_for_task(task_4) → 1 comment today
